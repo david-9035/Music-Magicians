@@ -65,5 +65,11 @@ This repository preserves the complete frontend React codebase (`src/`) and back
 
 ## Screenshots
 
-> *Screenshots of the student dashboard, practice timer, Music Passport, and teacher/parent views can be added in a `/screenshots` folder.*
+<img width="959" height="497" alt="image" src="https://github.com/user-attachments/assets/771f51e1-b1a9-4157-b2a7-979d2a0e7203" />
+<img width="791" height="334" alt="image" src="https://github.com/user-attachments/assets/c93e3536-6abd-4fee-a35a-0dd981dcfd31" />
+<img width="680" height="479" alt="image" src="https://github.com/user-attachments/assets/c5d9c13c-5758-43c5-a317-1fafd082123e" />
+<img width="657" height="434" alt="image" src="https://github.com/user-attachments/assets/36d87f6a-64cc-4a10-b669-ba44edd839c6" />
+
+
+
 
