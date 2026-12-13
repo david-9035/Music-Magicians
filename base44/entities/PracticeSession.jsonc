@@ -1,0 +1,86 @@
+{
+  "name": "PracticeSession",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "repertoire_piece_id": {
+      "type": "string"
+    },
+    "repertoire_title": {
+      "type": "string"
+    },
+    "practice_type": {
+      "type": "string",
+      "enum": [
+        "repertoire",
+        "technical"
+      ],
+      "default": "repertoire"
+    },
+    "technical_item": {
+      "type": "string"
+    },
+    "technical_item_key": {
+      "type": "string"
+    },
+    "xp_awarded": {
+      "type": "number",
+      "default": 0
+    },
+    "mission_bonus": {
+      "type": "boolean",
+      "default": false
+    },
+    "note": {
+      "type": "string"
+    },
+    "metronome_bpm": {
+      "type": "number"
+    },
+    "metronome_time_signature_top": {
+      "type": "number"
+    },
+    "metronome_time_signature_bottom": {
+      "type": "number"
+    },
+    "metronome_subdivision": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "duration_seconds"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

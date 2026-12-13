@@ -1,0 +1,60 @@
+{
+  "name": "TechnicalItem",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "search_key": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "scale",
+        "arpeggio"
+      ]
+    },
+    "root": {
+      "type": "string"
+    },
+    "key_label": {
+      "type": "string"
+    },
+    "scale_type": {
+      "type": "string",
+      "enum": [
+        "major",
+        "natural_minor",
+        "harmonic_minor",
+        "melodic_minor"
+      ]
+    }
+  },
+  "required": [
+    "search_key",
+    "label"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "DailyMission",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "mission_text": {
+      "type": "string"
+    },
+    "target_minutes": {
+      "type": "number",
+      "default": 20
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "bonus_awarded": {
+      "type": "boolean",
+      "default": false
+    },
+    "xp_awarded": {
+      "type": "number",
+      "default": 0
+    },
+    "assigned_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

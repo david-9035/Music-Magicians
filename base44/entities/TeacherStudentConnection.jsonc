@@ -1,0 +1,124 @@
+{
+  "name": "TeacherStudentConnection",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "teacher_user_id": {
+      "type": "string"
+    },
+    "teacher_name": {
+      "type": "string"
+    },
+    "student_user_id": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "student_connection_number": {
+      "type": "number"
+    },
+    "parent_user_id": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "parent_approved",
+        "active",
+        "rejected",
+        "revoked",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "parent_approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "student_approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revoked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revoked_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "teacher_user_id",
+    "student_user_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.teacher_user_id": "{{user.id}}"
+        },
+        {
+          "data.student_user_id": "{{user.id}}"
+        },
+        {
+          "data.parent_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "$or": [
+        {
+          "data.teacher_user_id": "{{user.id}}"
+        },
+        {
+          "data.parent_user_id": "{{user.id}}"
+        },
+        {
+          "$and": [
+            {
+              "data.student_user_id": "{{user.id}}"
+            },
+            {
+              "$or": [
+                {
+                  "$and": [
+                    {
+                      "data.status": "pending"
+                    },
+                    {
+                      "data.parent_user_id": ""
+                    }
+                  ]
+                },
+                {
+                  "data.status": "parent_approved"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "data.teacher_user_id": "{{user.id}}"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "TeacherTask",
+  "type": "object",
+  "properties": {
+    "student_user_id": {
+      "type": "string"
+    },
+    "teacher_user_id": {
+      "type": "string"
+    },
+    "teacher_name": {
+      "type": "string"
+    },
+    "task_text": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "xp_awarded": {
+      "type": "number",
+      "default": 0
+    },
+    "technical_item_key": {
+      "type": "string"
+    },
+    "technical_item": {
+      "type": "string"
+    },
+    "target_minutes": {
+      "type": "number"
+    },
+    "current_minutes": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "student_user_id",
+    "teacher_user_id",
+    "task_text"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.teacher_user_id": "{{user.id}}"
+        },
+        {
+          "data.student_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "create": {
+      "data.teacher_user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.teacher_user_id": "{{user.id}}"
+        },
+        {
+          "data.student_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "data.teacher_user_id": "{{user.id}}"
+    }
+  }
+}

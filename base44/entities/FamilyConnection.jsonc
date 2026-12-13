@@ -1,0 +1,95 @@
+{
+  "name": "FamilyConnection",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "parent_user_id": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "child_user_id": {
+      "type": "string"
+    },
+    "child_name": {
+      "type": "string"
+    },
+    "child_connection_number": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "rejected",
+        "revoked",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "child_approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revoked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revoked_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "parent_user_id",
+    "child_user_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.parent_user_id": "{{user.id}}"
+        },
+        {
+          "data.child_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "create": {
+      "data.parent_user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.parent_user_id": "{{user.id}}"
+        },
+        {
+          "$and": [
+            {
+              "data.child_user_id": "{{user.id}}"
+            },
+            {
+              "data.status": {
+                "$in": [
+                  "pending"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "data.parent_user_id": "{{user.id}}"
+    }
+  }
+}

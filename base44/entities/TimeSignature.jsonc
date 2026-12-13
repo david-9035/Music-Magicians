@@ -1,0 +1,79 @@
+{
+  "name": "TimeSignature",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "top_number": {
+      "type": "number"
+    },
+    "bottom_number": {
+      "type": "number"
+    },
+    "display": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "beats_per_bar": {
+      "type": "number"
+    },
+    "beat_value": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "simple",
+        "compound",
+        "mixed"
+      ]
+    },
+    "main_beats": {
+      "type": "number"
+    },
+    "subdivisions_per_beat": {
+      "type": "number",
+      "default": 1
+    },
+    "default_grouping": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "grade_level": {
+      "type": "number"
+    },
+    "notation": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "top_number",
+    "bottom_number",
+    "display",
+    "beats_per_bar"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "MetronomePreset",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "bpm": {
+      "type": "number",
+      "default": 80
+    },
+    "time_signature_top": {
+      "type": "number",
+      "default": 4
+    },
+    "time_signature_bottom": {
+      "type": "number",
+      "default": 4
+    },
+    "subdivision": {
+      "type": "string",
+      "enum": [
+        "minim",
+        "crotchet",
+        "quaver",
+        "semiquaver",
+        "quarter"
+      ],
+      "default": "crotchet"
+    },
+    "beat_emphases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "bpm"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

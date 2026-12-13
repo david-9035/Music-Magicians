@@ -1,0 +1,62 @@
+{
+  "name": "RepertoirePiece",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "title": {
+      "type": "string"
+    },
+    "composer": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "default": "piano"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "learning",
+        "practising",
+        "mastered",
+        "completed"
+      ],
+      "default": "learning"
+    },
+    "last_bpm": {
+      "type": "number"
+    },
+    "last_time_signature_top": {
+      "type": "number"
+    },
+    "last_time_signature_bottom": {
+      "type": "number"
+    },
+    "last_subdivision": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

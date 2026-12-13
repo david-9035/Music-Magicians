@@ -1,0 +1,93 @@
+{
+  "name": "ParentTeacherMessage",
+  "type": "object",
+  "properties": {
+    "child_user_id": {
+      "type": "string"
+    },
+    "child_name": {
+      "type": "string"
+    },
+    "parent_user_id": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "teacher_user_id": {
+      "type": "string"
+    },
+    "teacher_name": {
+      "type": "string"
+    },
+    "sender_role": {
+      "type": "string",
+      "enum": [
+        "parent",
+        "teacher"
+      ]
+    },
+    "sender_user_id": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "read_by_parent": {
+      "type": "boolean",
+      "default": false
+    },
+    "read_by_teacher": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "child_user_id",
+    "parent_user_id",
+    "teacher_user_id",
+    "sender_role",
+    "sender_user_id",
+    "text"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.parent_user_id": "{{user.id}}"
+        },
+        {
+          "data.teacher_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.parent_user_id": "{{user.id}}"
+        },
+        {
+          "data.teacher_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.parent_user_id": "{{user.id}}"
+        },
+        {
+          "data.teacher_user_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}

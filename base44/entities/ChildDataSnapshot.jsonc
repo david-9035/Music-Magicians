@@ -1,0 +1,263 @@
+{
+  "name": "ChildDataSnapshot",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "child_user_id": {
+      "type": "string"
+    },
+    "child_display_name": {
+      "type": "string"
+    },
+    "child_instrument": {
+      "type": "string"
+    },
+    "avatar_style": {
+      "type": "string"
+    },
+    "avatar_hair": {
+      "type": "string"
+    },
+    "avatar_face": {
+      "type": "string"
+    },
+    "avatar_accessory": {
+      "type": "string"
+    },
+    "level": {
+      "type": "number",
+      "default": 1
+    },
+    "total_xp": {
+      "type": "number",
+      "default": 0
+    },
+    "current_streak": {
+      "type": "number",
+      "default": 0
+    },
+    "longest_streak": {
+      "type": "number",
+      "default": 0
+    },
+    "total_practice_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "app_practice_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "imported_practice_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "sessions_count": {
+      "type": "number",
+      "default": 0
+    },
+    "pieces_count": {
+      "type": "number",
+      "default": 0
+    },
+    "pieces_mastered": {
+      "type": "number",
+      "default": 0
+    },
+    "achievements_count": {
+      "type": "number",
+      "default": 0
+    },
+    "week_minutes": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "week_sessions_count": {
+      "type": "number",
+      "default": 0
+    },
+    "week_pieces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "week_technical": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "week_xp": {
+      "type": "number",
+      "default": 0
+    },
+    "week_goals_completed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "target": {
+            "type": "number"
+          },
+          "progress": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "parent_name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "week_goals_in_progress": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "target": {
+            "type": "number"
+          },
+          "progress": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "parent_name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "week_goals_not_completed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "target": {
+            "type": "number"
+          },
+          "progress": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "parent_name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "today_seconds": {
+      "type": "number",
+      "default": 0
+    },
+    "repertoire_practice": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "technical_practice": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "visible_to": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "child_user_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.visible_to": "{{user.id}}"
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "name": "ParentGoal",
+  "type": "object",
+  "properties": {
+    "child_user_id": {
+      "type": "string"
+    },
+    "parent_user_id": {
+      "type": "string"
+    },
+    "parent_name": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "metric": {
+      "type": "string",
+      "enum": [
+        "minutes",
+        "sessions"
+      ],
+      "default": "minutes"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "day",
+        "week"
+      ],
+      "default": "week"
+    },
+    "target_value": {
+      "type": "number"
+    },
+    "duration_weeks": {
+      "type": "number",
+      "default": 4
+    },
+    "current_progress": {
+      "type": "number",
+      "default": 0
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by_role": {
+      "type": "string",
+      "enum": [
+        "parent",
+        "teacher"
+      ],
+      "default": "parent"
+    },
+    "first_activity_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sessions_in_period": {
+      "type": "number",
+      "default": 0
+    },
+    "xp_awarded": {
+      "type": "number",
+      "default": 0
+    },
+    "last_xp_awarded_completion_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "child_dismissed_completion_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "goal_target_type": {
+      "type": "string",
+      "enum": [
+        "all",
+        "technical"
+      ],
+      "default": "all"
+    },
+    "technical_item": {
+      "type": "string"
+    },
+    "technical_item_key": {
+      "type": "string"
+    },
+    "technical_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ]
+      }
+    }
+  },
+  "required": [
+    "child_user_id",
+    "parent_user_id",
+    "title",
+    "metric",
+    "frequency",
+    "target_value",
+    "duration_weeks",
+    "start_date",
+    "end_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.parent_user_id": "{{user.id}}"
+        },
+        {
+          "data.child_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "create": {
+      "data.parent_user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.parent_user_id": "{{user.id}}"
+        },
+        {
+          "data.child_user_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "data.parent_user_id": "{{user.id}}"
+    }
+  }
+}

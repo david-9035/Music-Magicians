@@ -1,0 +1,74 @@
+{
+  "name": "Profile",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string",
+      "default": "piano"
+    },
+    "avatar_style": {
+      "type": "string"
+    },
+    "avatar_hair": {
+      "type": "string"
+    },
+    "avatar_face": {
+      "type": "string"
+    },
+    "avatar_accessory": {
+      "type": "string"
+    },
+    "onboarded": {
+      "type": "boolean",
+      "default": false
+    },
+    "current_piece_id": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "child",
+        "parent",
+        "teacher",
+        "adult"
+      ],
+      "default": "child"
+    },
+    "connection_number": {
+      "type": "number"
+    },
+    "age": {
+      "type": "number"
+    },
+    "role_change_used": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "display_name",
+    "role"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
